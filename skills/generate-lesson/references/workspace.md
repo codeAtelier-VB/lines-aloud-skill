@@ -189,6 +189,11 @@ gender/aspect tags, pronunciation annotations, parentheses, and `/` tags (for
 example, write `uzeti` or `kava`, never `uzeti (pf. / uzimati)` or `kava (f.)`).
 Existing older lessons without this field remain readable; always supply it
 when authoring new vocabulary or repairing existing vocabulary metadata.
+Frequency alone does not make a phrase a lexical unit. When unsure, keep the
+words separate. Gloss exactly the marked members, including tense and negation.
+For *na putu na posao*, explain location and destination on the respective
+words rather than grouping the entire phrase.
+
 Expressions require unique local IDs, `"kind": "lexical"` or `"kind": "grammar"`,
 sorted token indices, a canonical form, their clean `countingForm` and contextual
 meaning. Only `"kind": "lexical"` (or omitted `kind`) counts as an expression

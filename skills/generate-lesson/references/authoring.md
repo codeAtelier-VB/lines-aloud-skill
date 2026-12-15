@@ -443,6 +443,11 @@ a heuristic and call the result reviewed: resolve the actual headword from
 the sentence and its contextual analysis. Flag genuine ambiguity for review.
 Never reimport a lesson as a duplicate merely to update its vocabulary metadata.
 
+Frequency alone does not make a phrase a lexical unit. When unsure, keep the
+words separate. Gloss exactly the marked members, including tense and negation.
+For *na putu na posao*, explain location and destination on the respective
+words rather than grouping the entire phrase.
+
 Capture only true multi-word dictionary units and split periphrastic verb pairings in
 `expressions`, never whole clauses or free modifiers:
 

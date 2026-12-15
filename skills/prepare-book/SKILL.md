@@ -1,6 +1,6 @@
 ---
 name: prepare-book
-description: Import an EPUB or TXT into the learner's private Lines Aloud reader, prepare contextual meanings and translations, continue a named book, or process the reading queue from a desktop agent.
+description: Import an EPUB or TXT into the learner's private Lines Aloud reader, prepare contextual meanings and translations, correct previously prepared vocabulary, continue a named book, or process the reading queue from a desktop agent.
 ---
 
 # Prepare a Lines Aloud book
@@ -125,19 +125,60 @@ Provide a contextual gloss for every supplied token, including grammatical
 helpers, with its lemma, plain counting form, part of speech and actual form.
 Use the optional word or expression field `note` to explain why a form appears. For example,
 in *na stolu*, the location calls for the locative. Skip notes that repeat labels.
-Keep the source indices unchanged. For example, a split idiom can use
-`{"id":"e1","indices":[2,4,5],"canonical":"pasti na pamet","countingForm":"pasti na pamet","kind":"lexical","meaning":"come to mind"}`
-when those indices identify its three parts. Link the matching tokens with
-`"exprIds":["e1"]`. Mark idioms, split expressions and grammar
-pairs with their actual member indices and contextual meaning. Use `kind`
-`lexical` for vocabulary or `grammar` for grammatical patterns. A word can
-belong to multiple expressions. Use plain part-of-speech names in the base
-language. Keep obligatory reflexive particles in the expression counting form. Keep ordinary
-word entries even inside expressions. Never invent dictionary senses, speakers
-or facts to resolve ambiguity.
+### What counts as an expression
+
+Use the same distinction as spoken lessons. A common phrase is not necessarily
+a dictionary unit. When unsure, leave the words separate. An empty
+`expressions` array is fine. Keep the contextual word entries in every case.
+
+- Use `kind: "lexical"` for genuine dictionary units, including idioms,
+  intrinsic reflexives such as *dogoditi se*, fixed connectors (*bez obzira na*),
+  phrasal verbs, and verbs with a governed preposition. Stop at the fixed
+  preposition, leaving free objects and modifiers out. Include a compound
+  tense’s auxiliary in the lexical entry without duplicating it as grammar.
+- Use `kind: "grammar"` for tense or mood helpers and split grammatical
+  particles. In *prešao sam*, gloss *sam* as a past helper and use *prijeći*
+  for the pair’s canonical and counting forms. The reader opens the word first.
+  Ordinary reflexive or passive morphology alone does not make an idiom.
+- Leave out free subjects, objects and modifiers, copula plus predicate,
+  modal or aspect verb plus infinitive, literal negation, proper names, and
+  ordinary preposition plus noun phrases. For *na putu na posao*, explain
+  location (locative) and destination (accusative) on the respective words.
+  Multi-character words in unspaced scripts belong in `groups`.
+- Translate exactly the highlighted members, retaining tense and negation.
+  In *se ni po čemu nije razlikovao*, *se … nije razlikovao* means *did not
+  differ*. The separate *ni po čemu* contributes *in no way*. Give the verb
+  lemma *razlikovati se* and explain the role of *se* rather than translating
+  it literally as *itself*.
+
+Keep the source indices unchanged. Give each entry a unique sentence-local
+ID, sorted member indices, canonical form, clean counting form and contextual
+meaning. A split idiom can use
+`{"id":"e1","indices":[2,4,5],"canonical":"pasti na pamet","countingForm":"pasti na pamet","kind":"lexical","meaning":"came to mind"}`
+when those indices identify its parts in the past tense. Skip intervening words.
+Shared members may belong to multiple entries. Each optional word `exprIds`
+link must point to an entry containing that word. Never invent dictionary
+senses, speakers or facts to resolve ambiguity.
 
 Submit only complete validated batches. Repair the reported omissions, reuse
 completed work and refresh progress after an ambiguous response. Respect
 cancellation and stop on revoked access. At handoff report the title, prepared
 extent, outstanding target, any skipped material and any interruption. Never
 claim a full book was prepared based only on the import.
+
+## Correct prepared vocabulary
+
+When asked to revise existing annotations, use `book review ID --start N --limit 12`
+with a zero-based sentence index. If the command is missing, update the CLI
+from the installation guide. Keep private review files outside version control.
+Group recurring candidates to save tokens, checking context when senses vary.
+Leave good annotations alone.
+
+For each changed sentence copy its entire `annotation` into `before` and a
+corrected copy into `after`. Edit only the lexicon, including any affected word
+links. Use `book correct FILE.json` with
+`{"bookId":"…","corrections":[{"before":…,"after":…}]}` for 1–12 distinct
+sentences per file under 240 KiB. An identical retry is safe. If the server
+reports a conflict, review the current entries before applying new edits.
+Check the result with `book review`. Do not delete, reimport or extend the queue
+to correct existing vocabulary.
