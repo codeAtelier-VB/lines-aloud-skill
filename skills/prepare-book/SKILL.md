@@ -46,14 +46,26 @@ or edition choices with the learner before importing or writing.
 Run these subcommands after `lines-aloud-lesson`. Add `--app URL` when needed.
 Use a private working directory for temporary batch files.
 
-1. For a new book, preview `book cleanup FILE --language CODE` and inspect the
-   first chapter titles and skipped material before `book import FILE`. Start
-   at the earliest foreword, preface, introduction, prologue or story opening.
-   For example, skip “Naslovna stranica”, “Ostala djela”, “Podaci o izvornom
-   izdanju” and “Posveta” before “Prolog”. Keep “Predgovor” if it comes first.
-   If publishing pages still lead the preview, update the CLI and check again.
-   If the boundary remains unclear, resolve it with the learner before spending
-   their preparation budget. Never edit the original file.
+1. For new fiction, import only the story. Run
+   `book cleanup FILE --language CODE --inspect edges` offline. Read the
+   opening and ending samples and check the chapter list. Inspect ambiguous
+   sections with `--inspect N` at their zero-based sentence start and around
+   the transition to the next section. Use the connected language throughout.
+
+   Keep a foreword, prologue, epilogue or appendix when it tells part of the
+   story, such as a character's final letter. Exclude editorial commentary,
+   title pages, publishing credits, dedications, acknowledgments, author bios,
+   “also by”, catalogues and extracts advertising another book. For example,
+   skip “Naslovna stranica”, “Ostala djela”, “Podaci o izvornom izdanju” and
+   “Posveta” before “Prolog”. For nonfiction retain the substantive work.
+   Judge the text rather than relying on a heading. Preserve genuinely
+   uncertain content and flag it in the cleanup summary.
+
+   To remove remaining extras, use `--omit 0:12,950:980` on both cleanup
+   and import. These example ranges exclude sentences 0 through 11 and 950
+   through 979 in the preview without `--omit`. Check the revised edges and
+   counts, then run `book import FILE` with the same exclusions. Retain the
+   exact flags for interrupted imports. Never edit the original file.
    For an existing book, use `book progress` or `book queue`. Keep its edition
    and sentence IDs so saved passages and annotations still work. Use the
    returned ID for subsequent commands.
