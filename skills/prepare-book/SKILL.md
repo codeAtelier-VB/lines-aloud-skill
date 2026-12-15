@@ -63,7 +63,8 @@ Use a private working directory for temporary batch files.
 
    To remove remaining extras, use `--omit 0:12,950:980` on both cleanup
    and import. These example ranges exclude sentences 0 through 11 and 950
-   through 979 in the preview without `--omit`. Check the revised edges and
+   through 979 in the preview without `--omit`. When adjusting exclusions, always use
+   `originalIndex` from the samples. Check the revised edges and
    counts, then run `book import FILE` with the same exclusions. Retain the
    exact flags for interrupted imports. Never edit the original file.
    For an existing book, use `book progress` or `book queue`. Keep its edition
