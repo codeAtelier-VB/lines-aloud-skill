@@ -56,17 +56,18 @@ Use a private working directory for temporary batch files.
 4. Save the returned `submission` object as JSON, preserving the book ID,
    queue version and bounds. Fill `annotations` with one entry per sentence.
    Use the exact returned sentence ID and zero-based token indices. An example
-   for the single-word sentence “Kasnim.” follows (replace the sample ID).
+   for “Na stolu.” follows (replace the sample ID).
 
 ```json
 {
   "index": 0,
-  "translation": "I'm late.",
+  "translation": "On the table.",
   "lexicon": {
-    "sentenceId": "s0",
+    "sentenceId": "0",
     "tokenizerVersion": 2,
     "words": [
-      {"i": 0, "gloss": "I'm late", "lemma": "kasniti", "countingForm": "kasniti", "pos": "verb", "form": "First person singular, present"}
+      {"i": 0, "gloss": "on", "lemma": "na", "countingForm": "na", "pos": "preposition", "form": "with locative"},
+      {"i": 1, "gloss": "table", "lemma": "stol", "countingForm": "stol", "pos": "noun", "form": "locative singular", "note": "Na describes where something is, so stol takes the locative form stolu."}
     ],
     "expressions": []
   }
@@ -101,13 +102,16 @@ is insufficient.
 
 Provide a contextual gloss for every supplied token, including grammatical
 helpers, with its lemma, plain counting form, part of speech and actual form.
-Use a short note where it helps explain why this form appears. For example,
+Use the optional word or expression field `note` to explain why a form appears. For example,
 in *na stolu*, the location calls for the locative. Skip notes that repeat labels.
 Keep the source indices unchanged. For example, a split idiom can use
 `{"id":"e1","indices":[2,4,5],"canonical":"pasti na pamet","countingForm":"pasti na pamet","kind":"lexical","meaning":"come to mind"}`
 when those indices identify its three parts. Link the matching tokens with
 `"exprIds":["e1"]`. Mark idioms, split expressions and grammar
-pairs with their actual member indices and contextual meaning. Keep ordinary
+pairs with their actual member indices and contextual meaning. Use `kind`
+`lexical` for vocabulary or `grammar` for grammatical patterns. A word can
+belong to multiple expressions. Use plain part-of-speech names in the base
+language. Keep obligatory reflexive particles in the expression counting form. Keep ordinary
 word entries even inside expressions. Never invent dictionary senses, speakers
 or facts to resolve ambiguity.
 
