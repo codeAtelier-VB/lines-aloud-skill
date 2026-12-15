@@ -9,6 +9,15 @@ and `https://linesaloud.com/.well-known/agent-skills/index.json`.
 `PATH`, local aligner health, and `auth status` before overwriting anything. Skip
 steps that are already working unless the user asks to reinstall or update.
 
+## Reading setup
+
+For book requests install `skills/prepare-book` using the same user skill
+directories as `generate-lesson`. When both are requested, install both.
+Use the standalone CLI download below and check `lines-aloud-lesson book --help`.
+Skip lesson speech setup, Docker, the aligner and the lesson-only connection
+for a reading-only installation. Follow [prepare-book](skills/prepare-book/SKILL.md)
+for the explicit book permission. Never replace a working connection silently.
+
 ## 1. Install the `generate-lesson` skill
 
 Check whether a working `generate-lesson` skill is already installed for the
