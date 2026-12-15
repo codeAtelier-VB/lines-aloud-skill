@@ -176,9 +176,11 @@ spoken-form mistakes. Choose `1–2` conversational moves that fit the scene, no
 the whole menu. `New items` means words plus lexical expressions, personal
 words included.
 
-Build the reuse pool from learner context in this order: `recentFriction`, then
-the target island's `islandExtension.recombinationPool`, then still-shaky
-`coreVocabulary` items with low `lessonCount`. Reuse at least `3` items at `A2`, `4`
+For private conversations, start with two or three suitable `reinforcement`
+items in learner lines. Vary their grammatical form or situation across lessons.
+Fill out the pool from `recentFriction`, the island’s
+`islandExtension.recombinationPool` and `coreVocabulary` items with low
+`lessonCount`. Reuse at least `3` items at `A2`, `4`
 at `B1`, or `5` at `B2–C2` where they fit, in fresh sentences rather than copied
 lines. When planning a pack of `4` or more lessons at `A1–C2`, make the last
 lesson a consolidation scene that recycles known material and adds at most `2`

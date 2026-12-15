@@ -29,6 +29,9 @@ so pass a new output path (or remove an existing file first). Key
   meaning?, lessonCount }`) from prior in-library lessons, whether opened or not
 - `studiedVocabulary`: up to `150` items in the same shape, limited to lessons
   with a listen or practice; the known-word list at `A0–A1`
+- `reinforcement` (optional): up to eight suggested dictionary entries, each
+  with `form` and `kind` (`word` or `expression`). They may include items the
+  learner marked for practice while reading. They carry no book details.
 - `recentFriction`: up to `3` active decayed trouble spots (`score >= 1.5`,
   14-day half-life, 30-day expiry) with `{ key, label, kind, meaning?, score,
   lastHardAt, lastSeenAt }`
