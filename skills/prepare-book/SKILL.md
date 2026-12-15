@@ -46,9 +46,17 @@ or edition choices with the learner before importing or writing.
 Run these subcommands after `lines-aloud-lesson`. Add `--app URL` when needed.
 Use a private working directory for temporary batch files.
 
-1. For a new book, preview `book cleanup FILE --language CODE` before
-   `book import FILE`. For an existing book, use `book progress` or `book queue`.
-   Use the returned ID for subsequent commands.
+1. For a new book, preview `book cleanup FILE --language CODE` and inspect the
+   first chapter titles and skipped material before `book import FILE`. Start
+   at the earliest foreword, preface, introduction, prologue or story opening.
+   For example, skip “Naslovna stranica”, “Ostala djela”, “Podaci o izvornom
+   izdanju” and “Posveta” before “Prolog”. Keep “Predgovor” if it comes first.
+   If publishing pages still lead the preview, update the CLI and check again.
+   If the boundary remains unclear, resolve it with the learner before spending
+   their preparation budget. Never edit the original file.
+   For an existing book, use `book progress` or `book queue`. Keep its edition
+   and sentence IDs so saved passages and annotations still work. Use the
+   returned ID for subsequent commands.
 2. Check `book progress ID`. If setting a new goal, use `book target ID --chapters 3`,
    `--words N` or `--rest` as appropriate. Skip this step when resuming the queue.
 3. `book resume ID --limit 5` claims the work and returns a batch. Author the
