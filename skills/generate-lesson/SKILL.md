@@ -220,6 +220,9 @@ sentence:
   never as bare subject pronouns), `lemma`, `pos`, `form`, and a completely
   plain original-script `countingForm` (zero parenthetical annotations or `/`
   tags, matching `P2` plain hint reveals).
+- When the form needs explanation, add a short `note` explaining the reason
+  in this sentence. For example, *na stolu* describes a location, which calls for
+  the locative. Omit notes that merely repeat the form label.
 - Tag true multi-word units in `expressions` as `"kind": "lexical"` (and split
   periphrastic verb inflections as `"kind": "grammar"`), with plain `countingForm`.
 - Author 2-step progressive recall `hints` (`1–2` disjoint `{ "indices": [...] }`

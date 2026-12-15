@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prepare a Lines Aloud book"
+  short_description: "Import a private EPUB or TXT and prepare reading assistance"
+  default_prompt: "Use $prepare-book to continue my Lines Aloud reading queue."

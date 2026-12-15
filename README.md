@@ -1,4 +1,14 @@
-# Lines Aloud generation skill
+# Lines Aloud skills
+
+## Reading
+
+Use [prepare-book](skills/prepare-book/SKILL.md) with a desktop agent to import a private EPUB or TXT, annotate the first few chapters or continue the reading queue. It uses your agent subscription. Books need a separate `books:prepare` permission. No speech setup is needed.
+
+```sh
+npx skills add victorblaga/lines-aloud-skill@prepare-book
+```
+
+## Spoken lessons
 
 Create language lessons with your own local agent and import complete private
 lessons into Lines Aloud. This repository contains the reusable skill using
