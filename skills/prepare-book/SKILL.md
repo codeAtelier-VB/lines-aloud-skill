@@ -68,7 +68,7 @@ Use a private working directory for temporary batch files.
    counts, then run `book import FILE` with the same exclusions. Retain the
    exact flags for interrupted imports. Never edit the original file.
    For an existing book, use `book progress` or `book queue`. Keep its edition
-   and sentence IDs so saved passages and annotations still work. Use the
+   and sentence IDs so reading positions and annotations still work. Use the
    returned ID for subsequent commands.
 2. Check `book progress ID`. If setting a new goal, use `book target ID --chapters 3`,
    `--words N` or `--rest` as appropriate. Skip this step when resuming the queue.
