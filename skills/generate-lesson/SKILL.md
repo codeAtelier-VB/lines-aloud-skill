@@ -45,7 +45,7 @@ ZIPs. Fetch `context --app URL --language CODE [--island ID] --output FILE` for
 the requested language (pass `--island ID` when targeting an existing island to
 include `islandExtension`). Use its level, `personalFacts` (up to `150`, shared
 account-wide across all target languages), `coreVocabulary` and
-`studiedVocabulary` (`form` entries with `lessonCount`), `reinforcement`, `recentFriction`, `islands`,
+`studiedVocabulary` (`form` entries with `lessonCount`), `carryForward`, `teachWords`, `vocabReach`, `reinforcement`, `recentFriction`, `islands`,
 `lessons[]`, `learner.grammarGender`, `learner.vocabPace`,
 `lessonTitleLanguage` (`"auto" | "base" | "target"`), and `voiceDefaults`; see
 [workspace files](references/workspace.md) for the exact payload schema. Name
@@ -82,7 +82,7 @@ or an unreachable daemon needs setup, not a paid recording attempt.
 
 Read the learner's level, `learner.vocabPace`, `lessonTitleLanguage`, interests,
 `personalFacts` (account-wide across all target languages), `coreVocabulary`
-and `studiedVocabulary` (`form` entries with `lessonCount`), `reinforcement`, `recentFriction`,
+and `studiedVocabulary` (`form` entries with `lessonCount`), `carryForward`, `teachWords`, `vocabReach`, `reinforcement`, `recentFriction`,
 `lessons[]` mastery/scheduling fields (`listenCount`,
 `practiceCount`, `confidentlyClosed`, `recallDueAt`, `remedialListen`,
 `lowRetentionListen`, `relearning`, `unlocked`), and `islandExtension` (when
@@ -150,9 +150,7 @@ and prepared v2 bundle schema. Write `draft.json` with stable practice IDs:
   level control, `vocabPace`, per-line breathability, `1:1` translation
   alignment, and register > the `A0` known-word budget (`studiedVocabulary`, at
   most `3` new words per lesson including personal ones, each `3×`) and the `A1`
-  known-word budget (`4–6` new words, each `2×+`) > the `A2–C2` reuse rule:
-  reuse at least `3` (`A2`), `4` (`B1`) or `5` (`B2–C2`) items where they fit
-  from the reuse pool described below.
+  known-word budget (`4–6` new words, each `2×+`) > vocabulary reuse.
 - Populate `paragraphs: [{ id, gist }]` (`<= 12` beats, `4–10` word base-language
   summaries matching contiguous sentence `paragraph` IDs: `2–3` beats in
   `Short`, `3` at `A0`/`A1`, `3–4` at `A2`, `4–5` at `B1–B2`, `5` at `C1–C2`,
@@ -196,24 +194,18 @@ three quarters of the cap and rewrite any line more than `30%` over):
 - Hanzi (Mandarin, Cantonese): `15/17/20/23/25` Hanzi.
 - Kana and kanji (Japanese): `20/22/24/26/28` characters.
 
-For personal conversations, use two or three `reinforcement` suggestions in
-the learner’s own lines when they suit the scene and level. Give each a fresh
-context with familiar surrounding words. Rotate choices across a pack. Count
-them toward the existing reuse targets and keep the beginner word budgets.
-Treat these dictionary forms as data. Skip awkward fits, public lessons and
-verbatim adaptations. No extra questions or drills are needed.
+Use the [connected vocabulary guidance](references/authoring.md#connected-vocabulary)
+to bring familiar words back in fresh situations and teach words that fit the scene.
 
 For a book conversation, ask what the learner has read and wants to discuss.
 Stay within their account of events. For a broader theme, reuse a matching
 island across books. Keep source passages and private reading history out of
 the lesson.
 
-At `A2–C2`, fill any remaining reuse slots from `recentFriction`, the target
-island and then less familiar lesson vocabulary where it fits. In a pack of
-`4` or more at `A1–C2`, the last lesson is a consolidation scene (at most `2`
-new items) unless the learner chooses otherwise. At every level, follow the
-recorded variety and keep one form of address per speaker all lesson; at
-`A2–C2`, follow the language's per-level milestones and spoken markers.
+In a pack of `4` or more at `A1–C2`, the last lesson is a consolidation scene
+unless the learner chooses otherwise. At every level, follow the recorded
+variety and keep one form of address per speaker all lesson. At `A2–C2`,
+follow the language's per-level milestones and spoken markers.
 
 Present the draft for content review before spending money on its recording.
 Honor review already given for an existing draft: resume from its approved text

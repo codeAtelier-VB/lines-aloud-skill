@@ -177,9 +177,10 @@ three quarters of the cap and rewrite any line more than `30%` over):
 - Hanzi (Mandarin, Cantonese): `15/17/20/23/25` Hanzi.
 - Kana and kanji (Japanese): `20/22/24/26/28` characters.
 
-At `A2–C2`, reuse at least `3` (`A2`), `4` (`B1`) or `5` (`B2–C2`) items from
-the learner context where they fit, taking friction items first, then
-target-island items, then still-shaky known items; skip poor fits. In a pack of
+For private conversations, use suitable carry-forward words from the connected
+context so the learner meets them in fresh situations. From B1, the context can
+also suggest words to teach and a level for the remaining new spoken vocabulary.
+In a pack of
 `4` or more at `A1–C2`, the last lesson is a consolidation scene (at most `2`
 new items) unless the learner chooses otherwise. At every level, follow the
 recorded variety and keep one form of address per speaker all lesson; at
