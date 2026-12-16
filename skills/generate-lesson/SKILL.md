@@ -230,6 +230,18 @@ sentence:
   never as bare subject pronouns), `lemma`, `pos`, `form`, and a completely
   plain original-script `countingForm` (zero parenthetical annotations or `/`
   tags, matching `P2` plain hint reveals).
+- Follow the target language's dictionary convention for the sense in context.
+  Keep a stable headword across inflections, such as Turkish *ışıklar* → *ışık*,
+  Arabic *كَتَبْتُ* → *كتب* or Hindi *किताबें* → *किताब*. Group a word split
+  across tokens, such as Mandarin *火车* or Japanese *読んだ* → *読む*.
+  Keep pronunciation separate from the original-script dictionary form.
+- Preserve obligatory particles. For Croatian *dogodilo se* and German
+  *ich erinnere mich*, use *dogoditi se* and *sich erinnern* respectively
+  as the verb and the lexical expression's shared `countingForm`. Include
+  only the relevant tokens, even when separated. For Spanish *me arrepentí*
+  use the single headword *arrepentirse* on the verb. Explain the helper on
+  its own token. Leave ordinary passive markers and auxiliaries out of the
+  headword. Preserve separate forms for a literal word and a distinct idiom.
 - When the form needs explanation, add a short `note` explaining the reason
   in this sentence. For example, *na stolu* describes a location, which calls for
   the locative. Omit notes that merely repeat the form label.

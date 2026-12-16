@@ -68,7 +68,7 @@ Use a private working directory for temporary batch files.
    counts, then run `book import FILE` with the same exclusions. Retain the
    exact flags for interrupted imports. Never edit the original file.
    For an existing book, use `book progress` or `book queue`. Keep its edition
-   and sentence IDs so saved passages and annotations still work. Use the
+   and sentence IDs so reading positions and annotations still work. Use the
    returned ID for subsequent commands.
 2. Check `book progress ID`. If setting a new goal, use `book target ID --chapters 3`,
    `--words N` or `--rest` as appropriate. Skip this step when resuming the queue.
@@ -125,6 +125,34 @@ Provide a contextual gloss for every supplied token, including grammatical
 helpers, with its lemma, plain counting form, part of speech and actual form.
 Use the optional word or expression field `note` to explain why a form appears. For example,
 in *na stolu*, the location calls for the locative. Skip notes that repeat labels.
+
+### Dictionary forms across languages
+
+Use the target language's dictionary convention for this sense. Keep one
+original-script `countingForm` across inflections. For example, Turkish
+*ışıklar* counts as *ışık*, Arabic *كَتَبْتُ* as *كتب*, and Hindi *किताबें*
+as *किताब*. Put the surface grammar in `form` and pronunciation in
+`romanization`. For a word split across tokens, give the whole word its own
+group, as in Mandarin *火车* or Japanese *読んだ* (dictionary form *読む*).
+Use the supplied token boundaries. Flag a sentence if a single token hides
+several words you cannot annotate separately.
+
+Keep the constituent entries in `words`. For a multi-token word, add a
+`groups` entry with contiguous indices and a reading tied to the exact
+source substring. For example, if *火车* occupies tokens 0 and 1, use
+
+```json
+{"indices":[0,1],"gloss":"train","lemma":"火车","countingForm":"火车","pos":"noun","form":"uninflected","romanization":{"scheme":"pinyin","text":"huǒchē","sourceText":"火车"}}
+```
+
+Keep particles that belong to the dictionary entry. In Croatian *dogodilo se*
+use *dogoditi se* for both the verb and the lexical expression. In German
+*ich erinnere mich* use *sich erinnern* for both, even when the parts are
+separated. Keep each helper's contextual gloss. A single written headword
+such as Spanish *arrepentirse* belongs on the verb in *me arrepentí*.
+Leave out optional pronouns, passive markers and tense helpers from the
+headword. A literal verb and an idiom containing it can have different forms.
+
 ### What counts as an expression
 
 Use the same distinction as spoken lessons. A common phrase is not necessarily
