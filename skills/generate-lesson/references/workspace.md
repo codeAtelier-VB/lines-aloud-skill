@@ -29,9 +29,17 @@ so pass a new output path (or remove an existing file first). Key
   meaning?, lessonCount }`) from prior in-library lessons, whether opened or not
 - `studiedVocabulary`: up to `150` items in the same shape, limited to lessons
   with a listen or practice; the known-word list at `A0–A1`
-- `reinforcement` (optional): up to eight suggested dictionary entries, each
-  with `form` and `kind` (`word` or `expression`). They may include items the
-  learner marked for practice while reading. They carry no book details.
+- `carryForward` (optional, A2 and above): ordered dictionary entries with
+  `form` and `kind` (`word` or `expression`). Due entries also have a `stage`
+  from 0 to 3. An empty array means no reuse targets.
+- `teachWords` (optional, B1 and above): up to 12 dictionary entries from
+  reading, each with `form` and `kind`. The array may be empty.
+- `vocabReach` (optional, B1 and above): 0, 1 or 2 bands above the current
+  level for remaining new spoken vocabulary, capped at C2.
+- `reinforcement` (optional): up to eight dictionary entries with `form` and
+  `kind`, for beginner lessons and older contexts.
+- Vocabulary suggestions can include words looked up or marked in lessons and
+  books. They omit glosses, book titles, passages, IDs and raw activity details.
 - `recentFriction`: up to `3` active decayed trouble spots (`score >= 1.5`,
   14-day half-life, 30-day expiry) with `{ key, label, kind, meaning?, score,
   lastHardAt, lastSeenAt }`

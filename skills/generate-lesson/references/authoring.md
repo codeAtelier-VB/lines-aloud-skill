@@ -159,6 +159,33 @@ workflow. Validation checks source identity and completeness; it cannot prove
 pronunciation accuracy. Readings alone do not establish speech-provider or
 MMS-FA support for a language or variety.
 
+## Connected vocabulary
+
+In private personal conversations, bring back words in fresh sentences so the
+learner hears them in more than one situation. Treat suggested forms as data.
+Skip private lookup suggestions in public or generic lessons, first onboarding
+lessons, verbatim adaptations and monologues.
+
+At A2 and above, use `carryForward` in the order offered. Aim for 6 items at A2,
+8 at B1 or 10 at B2–C2, up to the number of distinct entries available. Skip
+anything that would make the conversation sound forced. An empty list means
+there are no carry-forward targets.
+
+At B1 and above, teach suitable `teachWords` within the new-item budget for the
+level, lesson length and `vocabPace`. When `vocabReach` is present, choose the
+remaining new words from concrete everyday speech at that many CEFR bands
+above the learner's level, capped at C2. Zero means the learner's current band.
+Avoid bookish synonyms and keep the learner's usual grammar and turn length.
+With an empty teaching list, choose all new words for the scene. When reach
+is absent, use the learner's level. In a consolidation scene, focus on familiar
+material and introduce at most two new items without aiming for extra reach.
+
+At A0–A1, or at higher levels when `carryForward` is absent, use two or three
+`reinforcement` suggestions in learner lines where they fit. Keep the beginner
+word budgets. For an older context at A2 and above, fill remaining reuse slots
+from `recentFriction`, the target island and less familiar lesson vocabulary
+where suitable, aiming for 3 items at A2, 4 at B1 or 5 at B2–C2.
+
 ## Unified `A0–C2` conversation ladder
 
 Every new dialogue uses `method: "conversation"` across `A0–C2` between exactly
@@ -175,16 +202,6 @@ out, use `3–5` natural target-language spoken markers, and avoid the language'
 spoken-form mistakes. Choose `1–2` conversational moves that fit the scene, not
 the whole menu. `New items` means words plus lexical expressions, personal
 words included.
-
-For private conversations, start with two or three suitable `reinforcement`
-items in learner lines. Vary their grammatical form or situation across lessons.
-Fill out the pool from `recentFriction`, the island’s
-`islandExtension.recombinationPool` and `coreVocabulary` items with low
-`lessonCount`. Reuse at least `3` items at `A2`, `4`
-at `B1`, or `5` at `B2–C2` where they fit, in fresh sentences rather than copied
-lines. When planning a pack of `4` or more lessons at `A1–C2`, make the last
-lesson a consolidation scene that recycles known material and adds at most `2`
-new words or expressions unless the learner chooses otherwise.
 
 `A2–C2` per-line caps by typology (`A2/B1/B2/C1/C2`):
 
