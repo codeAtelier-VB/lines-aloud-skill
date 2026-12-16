@@ -256,11 +256,13 @@ This example omits dialogue speaker fields only for brevity; retain them in a
 dialogue draft. Run `tokens` after authoring the draft. Its `sourceText`, exact
 token surfaces, indices and `romanization` configuration describe the material
 to annotate; `romanizationRequired` identifies required readings. Carry the
-reported `tokenizerVersion` into the lexicon: configured romanized lessons
-always use `tokenizerVersion: 2`, including Mandarin. This version preserves
-combining marks within tokens. Do not split vocalized Arabic or Mandarin words
-independently of the CLI's indices. Existing lessons without a reading
-configuration retain their legacy indexing.
+reported `tokenizerVersion` and any `wordTokens` into each sentence lexicon.
+Version 2 keeps combining marks attached. Version 3 stores exact token surfaces.
+For example, ฉันชอบอ่านหนังสือ gives `["ฉัน","ชอบ","อ่าน","หนังสือ"]`.
+Correct mistaken dictionary splits in Thai, Lao, Khmer or Burmese before
+annotating. Preserve the source text and rebuild every index and reading
+against the corrected list. Keep Mandarin and Japanese character indices and
+use groups for whole words.
 
 For that Mandarin sentence, the batch entry's `lexicon` has this shape. Keep the
 `sentenceHash` returned by `tokens` in its surrounding entry as above:
@@ -309,7 +311,9 @@ tag it with `"kind": "lexical"` and use a Unicode ellipsis `…` per slot in bot
 ```
 
 `groups` defines whole words spanning two or more contiguous token indices;
-groups must be sorted and cannot overlap. Each group also carries its own clean
+groups must be sorted and cannot overlap. Group Vietnamese syllables that
+form a single word, such as *học sinh*. Omit group readings when the language
+has no romanization convention. Each group also carries its own clean
 `countingForm`, representing the whole word rather than its character count.
 Retain their underlying `words` as
 the displayed constituent breakdown. Uncovered tokens use their own word

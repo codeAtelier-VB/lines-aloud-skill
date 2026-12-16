@@ -226,6 +226,9 @@ entries in a batch JSON file, then `lexicon merge DIR --file BATCH.json` to
 validate and save them atomically until `remainingCount` is zero. For every
 sentence:
 
+- Copy the sentence’s `tokenizerVersion` and `wordTokens` when present. Review
+  dictionary splits before indexing words, readings, groups, expressions and
+  hints. See [word boundaries](references/workspace.md).
 - Supply each token's contextual gloss (gloss pure tense/mood helpers by role,
   never as bare subject pronouns), `lemma`, `pos`, `form`, and a completely
   plain original-script `countingForm` (zero parenthetical annotations or `/`
