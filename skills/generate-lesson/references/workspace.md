@@ -154,21 +154,23 @@ For the first example above, a complete entry has this shape:
         { "i": 0, "gloss": "shall we go", "lemma": "ići", "countingForm": "ići", "pos": "verb",
           "form": "1st person plural present" },
         { "i": 1, "gloss": "for", "lemma": "na", "countingForm": "na", "pos": "preposition",
-          "form": "with accusative", "exprIds": ["coffee"] },
+          "form": "with accusative" },
         { "i": 2, "gloss": "coffee", "lemma": "kava", "countingForm": "kava", "pos": "noun",
-          "form": "accusative singular", "exprIds": ["coffee"] }
+          "form": "accusative singular" }
       ],
-      "expressions": [
-        { "id": "coffee", "kind": "lexical", "indices": [1, 2], "canonical": "na kavu", "countingForm": "na kavu",
-          "meaning": "for a coffee" }
-      ],
+      "expressions": [],
       "hints": [{ "indices": [1, 2] }]
     }
   }
 }
 ```
 
-And an example Croatian `"grammar"` entry for a periphrastic verb tense (`"Jučer sam došao."` -> helper `sam` + participle `došao`):
+Here *na kavu* can be a useful hint while remaining a free preposition and
+noun. For a dictionary unit such as German *sich erinnern*, use the same
+headword on the verb and its lexical expression. In *Ich erinnere mich*,
+the expression covers indices 1 and 2. *Ich* is the free subject.
+
+An example Croatian `"grammar"` entry for a periphrastic verb tense (`"Jučer sam došao."` -> helper `sam` + participle `došao`):
 
 ```json
 {
