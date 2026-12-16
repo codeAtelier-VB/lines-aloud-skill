@@ -76,8 +76,15 @@ Use a private working directory for temporary batch files.
    `sentences` array only. Context and previous examples inform interpretation.
 4. Save the returned `submission` object as JSON, preserving the book ID,
    queue version and bounds. Fill `annotations` with one entry per sentence.
-   Use the exact returned sentence ID and zero-based token indices. An example
-   for “Na stolu.” follows (replace the sample ID).
+   Copy each sentence’s `sentenceId`, `tokenizerVersion` and any `wordTokens`
+   into its lexicon. Older CLI batches give one version for all sentences.
+   Version 3 stores the exact words in source order. For
+   example, ฉันชอบอ่านหนังสือ gives `["ฉัน","ชอบ","อ่าน","หนังสือ"]`.
+   Review Thai, Lao, Khmer and Burmese dictionary splits before annotating.
+   Correct a mistaken split in `wordTokens` without changing the source or
+   adding spaces. Use the resulting zero-based indices for all entries.
+   Keep meaningful constituents of a compound and group them as a whole word.
+   An example for “Na stolu.” follows (replace the sample ID).
 
 ```json
 {
@@ -138,7 +145,8 @@ Use the supplied token boundaries. Flag a sentence if a single token hides
 several words you cannot annotate separately.
 
 Keep the constituent entries in `words`. For a multi-token word, add a
-`groups` entry with contiguous indices and a reading tied to the exact
+`groups` entry with contiguous indices. Group Vietnamese syllables that
+form one word, such as *học sinh*. When including a reading, tie it to the exact
 source substring. For example, if *火车* occupies tokens 0 and 1, use
 
 ```json
@@ -172,7 +180,7 @@ a dictionary unit. When unsure, leave the words separate. An empty
   modal or aspect verb plus infinitive, literal negation, proper names, and
   ordinary preposition plus noun phrases. For *na putu na posao*, explain
   location (locative) and destination (accusative) on the respective words.
-  Multi-character words in unspaced scripts belong in `groups`.
+  Group a word only when it spans multiple tokens. A Thai word returned as one token stays in `words`.
 - Translate exactly the highlighted members, retaining tense and negation.
   In *se ni po čemu nije razlikovao*, *se … nije razlikovao* means *did not
   differ*. The separate *ni po čemu* contributes *in no way*. Give the verb
