@@ -27,7 +27,7 @@ zero-dependency `git clone` and symlink steps below.
 **With `npx`:**
 
 ```sh
-npx skills add victorblaga/lines-aloud-skill@generate-lesson
+npx skills add codeAtelier-VB/lines-aloud-skill@generate-lesson
 ```
 
 **Without `npx` (or from an existing checkout):**
@@ -41,7 +41,7 @@ if [ -d "$HOME/.local/share/lines-aloud-skill/.git" ]; then
   git -C "$HOME/.local/share/lines-aloud-skill" pull --ff-only
 else
   mkdir -p "$HOME/.local/share"
-  git clone https://github.com/victorblaga/lines-aloud-skill.git "$HOME/.local/share/lines-aloud-skill"
+  git clone https://github.com/codeAtelier-VB/lines-aloud-skill.git "$HOME/.local/share/lines-aloud-skill"
 fi
 ```
 

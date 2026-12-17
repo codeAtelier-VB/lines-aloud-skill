@@ -5,7 +5,7 @@
 Use [prepare-book](skills/prepare-book/SKILL.md) with a desktop agent to import a private EPUB or TXT, annotate the first few chapters or continue the reading queue. It uses your agent subscription. Books need a separate `books:prepare` permission. No speech setup is needed.
 
 ```sh
-npx skills add victorblaga/lines-aloud-skill@prepare-book
+npx skills add codeAtelier-VB/lines-aloud-skill@prepare-book
 ```
 
 ## Spoken lessons
@@ -28,7 +28,7 @@ Paste this prompt into Claude Code, Codex, Cursor, Antigravity, or any
 shell-capable coding agent:
 
 ```text
-Read https://github.com/victorblaga/lines-aloud-skill and follow AGENTS.md to install the Lines Aloud skill and CLI, then connect my https://linesaloud.com account.
+Read https://github.com/codeAtelier-VB/lines-aloud-skill and follow AGENTS.md to install the Lines Aloud skill and CLI, then connect my https://linesaloud.com account.
 ```
 
 The agent follows [AGENTS.md](AGENTS.md) to install the skill, download the
@@ -39,7 +39,7 @@ Or install the skill directly with `npx` (then follow [AGENTS.md](AGENTS.md)
 Steps 2–4 for the CLI and optional account connection):
 
 ```sh
-npx skills add victorblaga/lines-aloud-skill@generate-lesson
+npx skills add codeAtelier-VB/lines-aloud-skill@generate-lesson
 ```
 
 ## Manual install
@@ -58,7 +58,7 @@ including references:
 For example, install without replacing an existing skill:
 
 ```sh
-git clone https://github.com/victorblaga/lines-aloud-skill.git ~/.local/share/lines-aloud-skill
+git clone https://github.com/codeAtelier-VB/lines-aloud-skill.git ~/.local/share/lines-aloud-skill
 mkdir -p ~/.agents/skills
 ln -sfn "$HOME/.local/share/lines-aloud-skill/skills/generate-lesson" ~/.agents/skills/generate-lesson
 ```
