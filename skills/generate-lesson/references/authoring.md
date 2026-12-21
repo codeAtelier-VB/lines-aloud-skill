@@ -192,8 +192,10 @@ practice or studied word is evidence. An unopened lesson alone is not.
   or 12 word segments for Japanese, Thai, Lao or Burmese. Exclude speaker names.
   Count supporting words and at most one personal word in that allowance. Assume
   no known words. Pick one useful exchange from the topic, such as offering
-  tea, choosing it and saying thanks. Pick one teaching target and reuse it naturally in three lines.
-  Let either speaker ask or answer briefly. End when the exchange is complete.
+  tea, choosing it and saying thanks. Pick one teaching target and reuse it where natural.
+  For dialogue, write six lines in three pairs. Each pair has one partner
+  prompt and one learner reply. Open, make a choice and close. Avoid asking
+  the same question twice once it has been answered.
 - **A0 early and regular** use `studiedVocabulary` and words introduced earlier
   in this pack as the foundation. `coreVocabulary` may include unopened lessons.
   If the pack started at first, use early for the following lessons.
