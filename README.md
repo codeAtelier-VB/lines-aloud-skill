@@ -145,8 +145,10 @@ practises one useful exchange from the learner’s topic. Later lessons build
 on familiar words. Dialogues keep the same speaker across a connected answer.
 You can also request a monologue or preserve a supplied transcript.
 
-See the [authoring rules](skills/generate-lesson/references/authoring.md) for
-level and length guidance, older contexts and vocabulary reuse.
+The writing rules come from `lines-aloud-lesson guidance`, which prints the ones
+the hosted Studio uses. See
+[preparing the draft](skills/generate-lesson/references/authoring.md) for its
+options, source text and reading setup.
 
 ## Try it
 
