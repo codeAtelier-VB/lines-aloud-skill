@@ -192,7 +192,9 @@ sentence:
 See [authoring rules](references/authoring.md) and
 [workspace files](references/workspace.md) for exclusion rules, examples, and
 schemas. Do not recompute hashes merely to attach old vocabulary to changed
-content. Run `validate DIR` and fix actual errors before audio work.
+content. Run `validate DIR` and fix errors before audio work. Review line-length
+warnings against the connected guidance, which knows the learner's A1 stage.
+Split an overlong line at a natural boundary unless preserving exact wording.
 
 ## Choose speech and prepare
 
