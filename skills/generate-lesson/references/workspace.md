@@ -16,12 +16,14 @@ so pass a new output path (or remove an existing file first). Key
   `baseLanguage`, `baseLanguageByTarget?`
 - `learner` (`{ name, gender, grammarGender?, vocabPace?, lessonTitleLanguage? }`),
   `partner` (`{ name? }`), `voiceDefaults` (`{ learner, partner, source }`),
-  where `vocabPace` is `"tight" | "balanced" | "rich"` (defaults to `"tight"`
-  when the pair crosses language families or the target adds a tonal system or
-  non-European script the base language does not share, and `"balanced"`
-  otherwise) and `lessonTitleLanguage` is `"auto" | "base" | "target"`
-- `level`, `calibration` (when building a learner's first opening pack with no
-  prior lessons yet, plan a `5`-lesson sequence unless asked for one lesson)
+  where `vocabPace` is the effective pace (`"tight" | "balanced" | "rich"`)
+  and `lessonTitleLanguage` is `"auto" | "base" | "target"`
+- `level`, `calibration`
+- `languageGuidance` (optional top-level string for this language and level,
+  including the applicable line cap and unit)
+- `beginnerStage` (optional top-level string): `first`, `early` or `regular` at
+  A0 or unknown level, `early`, `mid` or `late` at A1. See
+  [authoring rules](authoring.md#level-and-length) for missing fields.
 - `personalFacts`: up to `150` durable facts shared account-wide across all
   target languages, kept oldest-first (`<= 1000` chars each; inspect
   `limits.personalFacts`)
@@ -67,7 +69,8 @@ Author all lesson scripts, translations, `lexicon.json` entries, and recall
 authoring; reserve cloud TTS (`gemini-3.8-flash-tts`) strictly for explicitly
 approved audio rendering.
 
-Run `init` first. Keep the generated `workspace.json` version, bundle ID and
+Run `init` first. For A0 or unknown level, use `--level absolute_beginner`.
+Keep the generated `workspace.json` version, bundle ID and
 creation time. Its language, level and method must agree with the draft. Use
 full language names for a readable import preview (`--language-name Croatian
 --base-name English` at initialization). Do not add credentials or app account
@@ -98,10 +101,7 @@ required structure and optional `titleBase` / `titleTarget`, `paragraphs`, and
     { "id": "s1", "paragraph": "p1", "speaker": "Ana", "turnRole": "prompt",
       "text": "Idemo na kavu?", "translation": "Shall we get coffee?" },
     { "id": "s2", "paragraph": "p1", "speaker": "Victor", "turnRole": "response",
-      "text": "Može, imam vremena.", "translation": "Sure, I have time." },
-    { "id": "s3", "paragraph": "p1", "speaker": "Victor", "turnRole": "response",
-      "text": "Danas sam slobodan. Idemo odmah.",
-      "translation": "I am free today. Let’s go now." }
+      "text": "Može.", "translation": "Sure." }
   ]
 }
 ```
@@ -113,8 +113,7 @@ IDs must be contiguous: once a new
 paragraph starts, do not return to an earlier one. Optional `paragraphs: [{ id,
 gist }]` (`<= 12` beats recommended, schema max `100`; `gist` `1..200` chars)
 carries concise `4–10` word learner-base-language summaries per beat (`p1..p5`,
-or `p1..p3` at `A0`, `A1`, and `Short`), powering 3-pass Lag shadow beats
-(`Blind flow` relies on `gist`) and Keep beat recall; every `paragraphs[].id`
+or `p1..p3` at `A0`, `A1`, and `Short`). Each `paragraphs[].id`
 must be unique and match at least one sentence's `paragraph` ID. In
 `conversation` (`A0–C2`), start a new beat only at a clean speaker-turn boundary
 so consecutive entries by one speaker stay in the same beat.
@@ -139,10 +138,6 @@ be non-empty).
 explicitly chosen or preserved from a 1-speaker `keep` source). Legacy `"cups"`
 workspaces remain readable for compatibility, while new lessons always use
 `"conversation"` or `"monologue"` with only the documented draft fields above.
-Consecutive same-speaker turns in `"conversation"` follow the level's discourse rhythm:
-`1–2` learner sentences after each of the partner's `3` short lines at `A0`, `1–2` short
-sentences/turn at `A1–A2`, `1–3` at `B1`, and `1–4` at `B2–C2` (`max 2` short
-sentences/turn in `Short` quick mode at `A1–C2`).
 
 The CLI does not write content or invent timings. Never put `start`, `end` or
 `matchConfidence` into the draft.
@@ -150,7 +145,7 @@ The CLI does not write content or invent timings. Never put `start`, `end` or
 Run `tokens DIR --pending --limit 5` after writing the draft. It emits token indices and the exact
 24-character sentence hash for the current text plus translation. `lexicon.json`
 maps every sentence ID to `{ "sentenceHash": "...", "lexicon": {...} }`.
-For the first example above, a complete entry has this shape:
+The complete batch for the dialogue above looks like this:
 
 ```json
 {
@@ -168,6 +163,18 @@ For the first example above, a complete entry has this shape:
       ],
       "expressions": [],
       "hints": [{ "indices": [1, 2] }]
+    }
+  },
+  "s2": {
+    "sentenceHash": "b5973794231790df300adf10",
+    "lexicon": {
+      "sentenceId": "s2",
+      "words": [
+        { "i": 0, "gloss": "sure", "lemma": "moći", "countingForm": "moći",
+          "pos": "verb", "form": "3rd person singular present", "note": "Used alone to accept a suggestion." }
+      ],
+      "expressions": [],
+      "hints": []
     }
   }
 }
@@ -194,8 +201,7 @@ An example Croatian `"grammar"` entry for a periphrastic verb tense (`"Jučer sa
 }
 ```
 
-This hash matches the exact first example; use `tokens` for your own draft and
-add complete entries for every other sentence. Cover every token in order; do not omit function words or tense/mood helpers. Each
+These hashes match the two-line example. Use `tokens` for your own draft. Cover every token in order; do not omit function words or tense/mood helpers. Each
 word requires a contextual gloss (gloss helper clitics by role such as `"past helper (1st sg.)"`, not as pronouns like `"I"`), lemma, completely plain original-script `countingForm`,
 part of speech and grammatical form. Keep `countingForm` free of grammar labels,
 gender/aspect tags, pronunciation annotations, parentheses, and `/` tags (for
@@ -344,8 +350,7 @@ changing a bundle version or manifest by hand. Lessons omitting readings,
 
 Author `"hints": [{ "indices": [...] }, ...]` on every `lexicon` entry (`0..2`
 entries in schema; supply `1–2` when `tokens.length >= 2` and `[]` when
-`tokens.length <= 1`; used for both `Produce & recall` cues and the `Key cues`
-pass of 3-pass Lag shadow). Validation enforces:
+`tokens.length <= 1`). Validation enforces:
 
 - Each entry is strictly `{ "indices": [...] }` with non-empty, strictly
   ascending 0-based token indices (`0 <= i < words.length`).
