@@ -139,56 +139,14 @@ through recording and delivery.
 
 ## Lesson design across `A0–C2`
 
-New dialogues use `method: "conversation"` across every CEFR level (`A0–C2`),
-or `"monologue"` when explicitly requested or preserved from a 1-speaker `keep`
-source (legacy `"cups"` workspaces remain readable for compatibility). For a
-learner's first Studio sequence (no prior lessons yet), aim for a cohesive
-`5`-lesson opening pack unless the learner asks for one lesson. Every level defaults to
-`Standard` length, with an opt-in `Short` quick mode (~12 lines, `2–3` beats,
-max `2` sentences/turn) at `A1–C2`. Lessons above `A1` stay short enough to
-recall in one sitting; higher levels grow through turn length and richer
-conversational moves, not more lines. `learner.vocabPace` (`"tight" | "balanced"
-| "rich"`) sets only the new-item budget, defaulting to `"tight"` when the pair
-crosses language families or the target adds a tonal system or non-European
-script the base language does not share:
+The agent uses the selected language’s `languageGuidance`, `beginnerStage`
+and effective `learner.vocabPace` when available. A first beginner lesson
+practises one useful exchange from the learner’s topic. Later lessons build
+on familiar words. Dialogues keep the same speaker across a connected answer.
+You can also request a monologue or preserve a supplied transcript.
 
-| Level | Discourse tier | Standard (sentences · beats) | Short (`A1–C2` opt-in) | New items in Standard (balanced / tight / rich) | Per-line cap | Turn rhythm & style |
-| --- | --- | --- | --- | --- | --- | --- |
-| `A0` (`absolute_beginner`, `unknown`) | Core 100 Style Personal Micro-Dialogue | `8–10` (def `9`, `3` beats) | N/A | `2–3` (max `3` per lesson, personal words included; built from `studiedVocabulary`) | `<= 6` / `<= 8` / `<= 10` | partner speaks exactly `3` short lines from known words; learner answers `1–2` lines each; every new word `3×`, about `10–15` different words; first lesson = first meeting with starter words + at most `1` personal word |
-| `A1` | Anchored Short Exchange | `10–13` (def `12`, `3` beats) | `8–10` (def `10`, `2–3` beats) | `4–6` / `3–4` / `4–6` (personal words included; built from `studiedVocabulary`) | stage caps: early `<= 6–7` / `<= 9` / `<= 12`, rising to late `<= 8–10` / `<= 14` / `<= 19` | turns mostly alternate in 1 coherent scene; each new word `2×+`; stage grammar ramp (present → simple past → plans and comparisons), zero idioms |
-| `A2` | Guided Everyday Conversation | `12–16` (def `14`, `3–4` beats) | `10–13` (def `12`, `2–3` beats; new `4–6` / `3–4` / `5–7`) | `5–7` / `4–6` / `6–8` | typology caps below | `1–2` sents/turn in 1 scene; what happened, simple plans, reasons or preferences; each new item `2×+` |
-| `B1` | Connected Everyday Conversation | `14–18` (def `16`, `4–5` beats) | `10–13` (def `12`, `2–3` beats; new `5–7` / `4–5` / `6–8`) | `6–9` / `5–7` / `8–11` | typology caps below | `1–3` sents/turn (`max 2` short); a practical hiccup, short past experience, brief opinion with a reason; each new item `2×+` |
-| `B2` | Natural Everyday Nuance | `16–20` (def `18`, `4–5` beats) | `10–14` (def `12`, `2–3` beats; new `5–8` / `4–6` / `6–9`) | `7–10` / `6–8` / `9–12` | typology caps below | `1–4` sents/turn (`max 2` short); positions, hedging, negotiation, misunderstandings, trade-offs; new expression chunks `2×`, a single word may appear `1×` |
-| `C1` | Colloquial Precision & Sparring Partner | `16–20` (def `18`, `5` beats) | `10–14` (def `12`, `2–3` beats; new `5–8` / `4–6` / `6–9`) | `7–10` / `6–8` / `9–12` | typology caps below | `1–4` sents/turn (`max 2` short); socially delicate moves, softening, anecdote timing; new items `1–2×` |
-| `C2` | Colloquial Precision & Sparring Partner | `16–20` (def `18`, `5` beats) | `10–14` (def `12`, `2–3` beats; new `5–8` / `4–6` / `6–9`) | `6–9` / `6–8` / `9–12` | typology caps below | `1–4` sents/turn (`max 2` short); banter, irony, persuasion, quoting people, self-corrections; new items `1–2×` |
-
-`A2–C2` per-line caps by typology (`A2/B1/B2/C1/C2`; aim for most lines around
-three quarters of the cap and rewrite any line more than `30%` over):
-
-- Romance and Germanic (English, German, Spanish, Italian, Portuguese, Romanian,
-  Dutch, Scandinavian languages): `10/11/12/14/15` words.
-- Slavic and Greek (Croatian, Russian, Czech, Polish, Ukrainian, other Slavic
-  and Baltic languages, Greek, Albanian): `9/10/11/12/13` words.
-- Agglutinative and clitic-fused (Turkish, Finnish, Hungarian, Korean, Arabic,
-  Estonian, Basque, Hebrew, Swahili): `8/9/10/11/12` space-separated tokens.
-- Analytic (French, Hindi, Tagalog, Vietnamese, Indonesian/Malay, Persian,
-  Urdu): `11/12/13/15/16` space-separated tokens.
-- Unspaced (Thai, Lao, Burmese): `11/12/13/15/16` word segments.
-- Hanzi (Mandarin, Cantonese): `15/17/20/23/25` Hanzi.
-- Kana and kanji (Japanese): `20/22/24/26/28` characters.
-
-For private conversations, use suitable carry-forward words from the connected
-context so the learner meets them in fresh situations. From B1, the context can
-also suggest words to teach and a level for the remaining new spoken vocabulary.
-In a pack of
-`4` or more at `A1–C2`, the last lesson is a consolidation scene (at most `2`
-new items) unless the learner chooses otherwise. At every level, follow the
-recorded variety and keep one form of address per speaker all lesson; at
-`A2–C2`, follow the language's per-level milestones and spoken markers.
-
-See [authoring rules](skills/generate-lesson/references/authoring.md) for
-level-aware monologues, reuse-pool details, and reading/vocabulary annotation
-rules.
+See the [authoring rules](skills/generate-lesson/references/authoring.md) for
+level and length guidance, older contexts and vocabulary reuse.
 
 ## Try it
 
