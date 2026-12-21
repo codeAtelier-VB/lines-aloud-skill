@@ -43,9 +43,8 @@ lessons. Pre-created tokens via `auth set --app URL --token-stdin` remain
 supported. Keep tokens outside lesson files, shell arguments, transcripts and
 ZIPs. Fetch `context --app URL --language CODE [--island ID] --output FILE` for
 the requested language (pass `--island ID` when targeting an existing island to
-include `islandExtension`). Use the selected language's level,
-`languageGuidance`, `beginnerStage` and effective `learner.vocabPace` when
-available. See [workspace files](references/workspace.md) for context fields.
+include `islandExtension`). Pass that file to `guidance`, which applies its
+level, stage and vocabulary pace. See [workspace files](references/workspace.md) for context fields.
 Name
 the destination account briefly when starting a connected lesson. Do not
 require the learner to repeat their app address or profile when the saved
@@ -84,14 +83,12 @@ and `studiedVocabulary` (`form` entries with `lessonCount`), `carryForward`, `te
 `lessons[]` mastery/scheduling fields (`listenCount`,
 `practiceCount`, `confidentlyClosed`, `recallDueAt`, `remedialListen`,
 `lowRetentionListen`, `relearning`, `unlocked`), and `islandExtension` (when
-`--island ID` is passed) when available. Follow the 7-dimension Island Radar in
-[authoring rules](references/authoring.md) to choose between a fresh scene (when
+`--island ID` is passed) when available. Follow the scene guide in
+[preparing the draft](references/authoring.md#choose-the-scene) to choose between a fresh scene (when
 prior lessons are `confidentlyClosed`) and weak or overdue (`recallDueAt`,
 `relearning`, `remedialListen`, `lowRetentionListen`) material. When running a
-learner's first Studio interview (no prior lessons yet), plan a `5`-lesson
-opening sequence when building an initial pack unless the learner asks for a single lesson. In any pack of
-`4` or more at `A1–C2`, plan the last lesson as a consolidation scene unless
-the learner chooses otherwise. When extending
+learner's first interview (no prior lessons yet), plan a `5`-lesson
+opening sequence when building an initial pack unless the learner asks for a single lesson. When extending
 an island, propose one concrete uncovered scene tied to `personalFacts` instead
 of asking vague meta questions. At `A0–A1`, keep interview questions focused on
 concrete personal anchors (setting, interlocutor, immediate actions or one
@@ -109,44 +106,41 @@ For Mandarin, use pinyin with tone marks automatically; do not ask whether to
 use it. When starting a language with a meaningful choice, such as Arabic's
 spoken variety or romanization convention, explain the practical difference,
 recommend one and ask one question at a time. Reuse that selection for later
-lessons rather than reopening it. See [authoring rules](references/authoring.md)
-for readings, word boundaries and constituent meanings.
+lessons rather than reopening it.
 
-Read [authoring rules](references/authoring.md) before drafting or annotating
-vocabulary. Follow its first-lesson allowance and older-context guidance.
-Use [workspace files](references/workspace.md) for the `draft.json`, `lexicon.json`,
-and prepared v2 bundle schema. Write `draft.json` with stable practice IDs:
+Before planning or drafting, run `guidance --context FILE` (or `guidance
+--language CODE --level LEVEL --base CODE` without a connection) and follow its
+output for the plan, the script and the vocabulary. It prints the writing rules
+Studio uses, from the installed CLI. If the command is missing, update the CLI
+from `https://linesaloud.com/downloads/lines-aloud-lesson.zip` first. Read
+[preparing the draft](references/authoring.md) for its options, stages, sources
+and readings, and [workspace files](references/workspace.md) for the
+`draft.json`, `lexicon.json` and prepared v2 bundle schema. Write `draft.json`
+with stable practice IDs:
 
-- Use `method: "conversation"` across `A0–C2` unless an explicit format
-  (`monologue`) or a 1-speaker `keep` source overrides it (legacy `"cups"`
-  workspaces stay readable for compatibility; never generate new `"cups"`
-  lessons). In every 2-speaker dialogue, use distinct `speakers.learner`
-  (`turnRole: "response"`) and `speakers.partner` (`turnRole: "prompt"`), keep
-  roles tied to speaker names across multi-sentence turns, and use distinct
-  `voices.primary` and `voices.secondary`. For `keep` sources, auto-detect
-  1-speaker `monologue` vs 2-speaker `conversation` and strip speaker prefixes
-  onto `speaker` and `turnRole`.
-- Keep spoken register (`auto`, `casual`, `neutral`, `formal`) as an authoring
-  conversation choice shaping phrasing and pronouns, not a `draft.json` field or
-  `--register` CLI flag.
-- Author dual titles (`titleBase` in the learner's base language and
-  `titleTarget` in the target language) alongside `title`, choosing the primary
-  `title` display to match `lessonTitleLanguage` (`"auto" | "base" | "target"`).
-- Give each contiguous beat a `paragraphs` entry with its ID and a short
-  base-language gist. Keep each uninterrupted turn in one beat.
-
-Use the [connected vocabulary guidance](references/authoring.md#connected-vocabulary)
-to bring familiar words back in fresh situations and teach words that fit the scene.
+- Use `method: "conversation"` unless the learner asks for a monologue or a
+  preserved source has one speaker. Never create new `"cups"` lessons.
+- Cast the person the learner names as the partner (`guidance --partner`). Give
+  the two speakers distinct names and distinct `voices.primary` (learner) and
+  `voices.secondary` (partner).
+- Choose the primary `title` from `titleBase` and `titleTarget` to match
+  `lessonTitleLanguage` (`"auto" | "base" | "target"`).
+- List the taught items in `newVocabulary` so `validate` can check the budget.
 
 For a book conversation, ask what the learner has read and wants to discuss.
 Stay within their account of events. For a broader theme, reuse a matching
 island across books. Keep source passages and private reading history out of
 the lesson.
 
-Before presenting a new draft, read both parts aloud in order. Check the
-scene, stage, vocabulary and line lengths against the selected language's
-guidance. Check each speaker, role and translation against its line. For
-`keep`, check fidelity to the source and flag level differences without
+Before presenting a new draft, read both parts aloud in order and check each
+speaker, role and translation against its line. Check that each reply answers
+the line before it, that nobody answers their own question or contradicts an
+earlier line, that no line exists only to repeat a word, and that short answers
+keep the case or form the full sentence would need. The CLI cannot see these
+faults. Then run `validate DIR --draft`
+with the same `--context`, `--stage` and other options as `guidance`. Its
+warnings are the checks Studio applies: fix them in new and adapted drafts. For
+`keep`, check fidelity to the source and report level differences without
 rewriting it. Fix problems before annotating or recording.
 
 Present the draft for content review before spending money on its recording.
@@ -157,44 +151,14 @@ guidance to new or requested revisions; it does not reopen an approved draft.
 Complete vocabulary in small batches: `tokens DIR --pending --limit 5` returns
 exact indices/hashes and whole-draft completion counts. Author the returned
 entries in a batch JSON file, then `lexicon merge DIR --file BATCH.json` to
-validate and save them atomically until `remainingCount` is zero. For every
-sentence:
+validate and save them atomically until `remainingCount` is zero. Follow the
+vocabulary section of the `guidance` output for glosses, dictionary forms,
+expressions, readings and hints. Copy each sentence's `tokenizerVersion` and
+`wordTokens` when present, and review dictionary splits before indexing. See
+[workspace files](references/workspace.md) for schemas and examples.
 
-- Copy the sentence’s `tokenizerVersion` and `wordTokens` when present. Review
-  dictionary splits before indexing words, readings, groups, expressions and
-  hints. See [word boundaries](references/workspace.md).
-- Supply each token's contextual gloss (gloss pure tense/mood helpers by role,
-  never as bare subject pronouns), `lemma`, `pos`, `form`, and a completely
-  plain original-script `countingForm` (zero parenthetical annotations or `/`
-  tags).
-- Follow the target language's dictionary convention for the sense in context.
-  Keep a stable headword across inflections, such as Turkish *ışıklar* → *ışık*,
-  Arabic *كَتَبْتُ* → *كتب* or Hindi *किताबें* → *किताब*. Group a word split
-  across tokens, such as Mandarin *火车* or Japanese *読んだ* → *読む*.
-  Keep pronunciation separate from the original-script dictionary form.
-- Preserve obligatory particles. For Croatian *dogodilo se* and German
-  *ich erinnere mich*, use *dogoditi se* and *sich erinnern* respectively
-  as the verb and the lexical expression's shared `countingForm`. Include
-  only the relevant tokens, even when separated. For Spanish *me arrepentí*
-  use the single headword *arrepentirse* on the verb. Explain the helper on
-  its own token. Leave ordinary passive markers and auxiliaries out of the
-  headword. Preserve separate forms for a literal word and a distinct idiom.
-- When the form needs explanation, add a short `note` explaining the reason
-  in this sentence. For example, *na stolu* describes a location, which calls for
-  the locative. Omit notes that merely repeat the form label.
-- Tag true multi-word units in `expressions` as `"kind": "lexical"` (and split
-  periphrastic verb inflections as `"kind": "grammar"`), with plain `countingForm`.
-- Author 2-step progressive recall `hints` (`1–2` disjoint `{ "indices": [...] }`
-  spans when `tokens.length >= 2`, `[]` when `<= 1`, leaving at least one token
-  unrevealed and keeping multi-character `groups` intact), plus contextual
-  readings and `groups` when the language uses romanization.
-
-See [authoring rules](references/authoring.md) and
-[workspace files](references/workspace.md) for exclusion rules, examples, and
-schemas. Do not recompute hashes merely to attach old vocabulary to changed
-content. Run `validate DIR` and fix errors before audio work. Review line-length
-warnings against the connected guidance, which knows the learner's A1 stage.
-Split an overlong line at a natural boundary unless preserving exact wording.
+Do not recompute hashes merely to attach old vocabulary to changed content. Run
+`validate DIR` with the same options and fix errors before audio work.
 
 ## Choose speech and prepare
 
@@ -206,7 +170,8 @@ exportable recording. Never claim audio was generated by a tool you did not run.
 For a two-speaker Gemini lesson, use the connected profile's
 `voiceDefaults.learner` and `voiceDefaults.partner` as `draft.voices.primary`
 and `draft.voices.secondary` (defaulting to Orus for the learner and Kore for
-the partner when no profile defaults exist; dialogue voices must differ). For a
+the partner when no profile defaults exist; dialogue voices must differ). When
+you passed `--partner`, use the voices `guidance` printed instead. For a
 monologue (`init --method monologue`), use only `draft.voices.primary` and omit
 `speaker` and `turnRole` on every sentence; either omit `speakers` completely or
 keep `speakers` with a non-empty `speakers.learner` name (customizing the

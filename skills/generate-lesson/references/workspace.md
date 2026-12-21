@@ -23,7 +23,7 @@ so pass a new output path (or remove an existing file first). Key
   including the applicable line cap and unit)
 - `beginnerStage` (optional top-level string): `first`, `early` or `regular` at
   A0 or unknown level, `early`, `mid` or `late` at A1. See
-  [authoring rules](authoring.md#level-and-length) for missing fields.
+  [the writing rules](authoring.md#get-the-writing-rules) for how `guidance` uses it.
 - `personalFacts`: up to `150` durable facts shared account-wide across all
   target languages, kept oldest-first (`<= 1000` chars each; inspect
   `limits.personalFacts`)
@@ -110,10 +110,9 @@ Use unique stable sentence IDs. Supply dual titles via `titleBase` (in the
 learner's base language) and `titleTarget` (in the target language) alongside
 `title` (matching `lessonTitleLanguage`: `"auto" | "base" | "target"`). Paragraph
 IDs must be contiguous: once a new
-paragraph starts, do not return to an earlier one. Optional `paragraphs: [{ id,
-gist }]` (`<= 12` beats recommended, schema max `100`; `gist` `1..200` chars)
-carries concise `4–10` word learner-base-language summaries per beat (`p1..p5`,
-or `p1..p3` at `A0`, `A1`, and `Short`). Each `paragraphs[].id`
+paragraph starts, do not return to an earlier one. `paragraphs: [{ id, gist }]`
+(schema max `100`; `gist` `1..200` chars) carries the summary of each beat.
+Each `paragraphs[].id`
 must be unique and match at least one sentence's `paragraph` ID. In
 `conversation` (`A0–C2`), start a new beat only at a clean speaker-turn boundary
 so consecutive entries by one speaker stay in the same beat.
@@ -202,32 +201,16 @@ An example Croatian `"grammar"` entry for a periphrastic verb tense (`"Jučer sa
 ```
 
 These hashes match the two-line example. Use `tokens` for your own draft. Cover every token in order; do not omit function words or tense/mood helpers. Each
-word requires a contextual gloss (gloss helper clitics by role such as `"past helper (1st sg.)"`, not as pronouns like `"I"`), lemma, completely plain original-script `countingForm`,
-part of speech and grammatical form. Keep `countingForm` free of grammar labels,
-gender/aspect tags, pronunciation annotations, parentheses, and `/` tags (for
-example, write `uzeti` or `kava`, never `uzeti (pf. / uzimati)` or `kava (f.)`).
+word requires a contextual gloss, lemma, plain original-script `countingForm`,
+part of speech and grammatical form, as described in the `guidance` output.
 Existing older lessons without this field remain readable; always supply it
 when authoring new vocabulary or repairing existing vocabulary metadata.
-Frequency alone does not make a phrase a lexical unit. When unsure, keep the
-words separate. Gloss exactly the marked members, including tense and negation.
-For *na putu na posao*, explain location and destination on the respective
-words rather than grouping the entire phrase.
-
 Expressions require unique local IDs, `"kind": "lexical"` or `"kind": "grammar"`,
 sorted token indices, a canonical form, their clean `countingForm` and contextual
 meaning. Only `"kind": "lexical"` (or omitted `kind`) counts as an expression
-in practice statistics: use it solely for true dictionary multi-word units
-(intrinsic reflexives/phrasals stopping at any governed preposition, fixed
-connectors, genuine idioms) and include compound-tense auxiliaries inside that
-single lexical entry instead of adding a redundant grammar entry. Validation
-rejects single-word non-CJK `countingForm` values tagged `"kind": "lexical"`. Use
-`"kind": "grammar"` for periphrastic verb tenses (`sam došao` -> `"doći"`) or
-discontinuous helper particles (`…一点`); those count as their separate
-constituent words in `words[]`, never as expressions. Never merge free
-arguments/objects, whole clauses, copula + free predicate, modal/aspect verb +
-verb, literal verb + object, or ordinary preposition + noun phrases into
-`expressions`. Keep one `…` per variable
-slot in a construction's counting form, without argument-case or grammar labels.
+in practice statistics; `"kind": "grammar"` entries count as their separate
+words. Validation rejects single-word non-CJK `countingForm` values tagged
+`"kind": "lexical"`. The `guidance` output says what belongs in each kind.
 Shared and split entries may overlap. A word's
 optional `exprIds` must name entries containing that word's index; indices
 alone also link an entry. Do not attach stale lexicons to changed content
@@ -359,7 +342,8 @@ entries in schema; supply `1–2` when `tokens.length >= 2` and `[]` when
 - A hint never splits a multi-character `groups` entry unless a single group
   covers the entire sentence.
 
-Run `validate DIR` before audio work. After `audio --file` or `render`, run
+Run `validate DIR --draft` before annotating and `validate DIR` before audio
+work, with the `--context` and `--stage` you gave `guidance`. After `audio --file` or `render`, run
 `align` against the local CPU MMS-FA loopback service (`16 kHz` forced alignment
 with `48 kHz` zero-crossing snapping) using exact audio bytes and
 `draft.sentences[].text` to generate `alignment-input.json`, `alignment.json`,
