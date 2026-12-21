@@ -188,10 +188,11 @@ of study or earlier lesson in this pack, otherwise use early. A listen,
 practice or studied word is evidence. An unopened lesson alone is not.
 
 - **A0 first** overrides all ordinary vocabulary, pace and reuse budgets.
-  Use up to 10 distinct starter items in total across both voices, excluding
-  proper names. Include everyday supporting words in that allowance. Assume
+  Across both voices allow up to 8 distinct word forms, 10 Hanzi for Mandarin,
+  or 12 word segments for Japanese, Thai, Lao or Burmese. Exclude speaker names.
+  Count supporting words and at most one personal word in that allowance. Assume
   no known words. Pick one useful exchange from the topic, such as offering
-  tea, choosing it and saying thanks. Repeat only teaching targets deliberately.
+  tea, choosing it and saying thanks. Pick one teaching target and reuse it naturally in three lines.
   Let either speaker ask or answer briefly. End when the exchange is complete.
 - **A0 early and regular** use `studiedVocabulary` and words introduced earlier
   in this pack as the foundation. `coreVocabulary` may include unopened lessons.
