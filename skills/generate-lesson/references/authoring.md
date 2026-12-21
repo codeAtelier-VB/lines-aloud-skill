@@ -77,13 +77,18 @@ differences without rewriting it.
 
 ## Speakers and grammar
 
-Use the learner's and partner's known names. Fill `speakers.learnerGrammarGender`
-from `learner.grammarGender`. When a context is passed, `guidance` states the
-agreement for both speakers; without one, match each speaker's own forms and the
-way the other person addresses them to `learnerGrammarGender` and `partnerGender`,
-with neutral phrasing where natural for `"neutral"`. If you cast a different
-partner than the one `guidance` names, adjust `partnerGender`, the voice and the
-agreement together.
+When the learner names who they talk to, that person is the partner: pass
+`--partner NAME --partner-gender male|female` to `guidance` with the context. For
+a role without a name, such as their mother, pass only the gender. Otherwise
+`guidance` names the default partner. It prints the agreement and two different
+voices for the cast; copy them into `speakers` and `voices`, and fill
+`speakers.learnerGrammarGender` from `learner.grammarGender`.
+
+Without a context, use the names the learner gave you, match each speaker's own
+forms and the way the other person addresses them to `learnerGrammarGender` and
+`partnerGender`, with neutral phrasing where natural for `"neutral"`, and pick a
+partner voice of that gender that differs from the learner's. Write names inside
+`text` as the target language normally writes them, and keep `speaker` as given.
 
 ## Readings and word boundaries
 
