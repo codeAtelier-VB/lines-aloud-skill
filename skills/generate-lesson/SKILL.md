@@ -215,7 +215,16 @@ service (`http://127.0.0.1:8091` by default) using pure spoken `sentence.text`
 only. Subtitle times, estimated durations and evenly spaced chunks are not
 acoustic alignment. Inspect the report (`warnings`, `lowConfidenceIds`,
 `matchedFraction`) and check beginning, middle, and end audio boundaries before
-packing. Changed spoken text, ordering, voices or audio needs fresh alignment.
+packing. After changing spoken text, turn order, speakers, roles or voices,
+restore the recorded draft or render or adopt a matching new recording and
+align it. Realignment checks timing. Listen to confirm that the recording
+matches the draft, including the voices. Translation edits can reuse the
+recording. Update the affected lexicon entries and run `align` again to
+refresh the timed lesson.
+
+If the CLI reports that an older workspace has no record of which draft was
+recorded, verify the audio against the current draft, re-adopt it with
+`audio --file` and run `align`. The same commands work on earlier CLI releases.
 
 ## Deliver
 
