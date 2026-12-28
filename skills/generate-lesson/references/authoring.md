@@ -49,14 +49,38 @@ revision is requested.
 
 ## Choose the scene
 
-When `context --island ID` is available, scan `lessons[]` titles and practice
-flags plus `islandExtension.lessons` descriptions, beat gists and stages across
-seven dimensions: people and roles, setting, core tasks and problems, register
-and tone, key frames and grammar, frequent vocabulary to recombine
-(`coreVocabulary`, `studiedVocabulary`, `islandExtension.recombinationPool`), and
-the next realistic situation. Propose one concrete uncovered scene tied to
-`personalFacts`, which are shared across all target languages, and invite
-confirmation or a pivot.
+Start with the learner's immediate purpose. If they bring a teacher or Studio
+suggestion, reuse its island, situation, intended outcome and relevant lesson
+links. The CLI may only have summaries. Do not claim to see a browser-local
+plan or infer the active island from the last lesson opened.
+
+For an existing island read `context --island ID`. Compare the goal with
+`islandExtension.lessons` descriptions, beat gists, roles and practice stages.
+Look for what the learner actually has to say and how the partner responds.
+A story about friends already at a bar may teach ordering. It provides no
+evidence of practice inviting someone, negotiating a time or confirming a place.
+If the evidence is ambiguous, describe the uncertainty.
+
+Give a short recommendation in ordinary language. Include the island, the
+situation, what the learner should be able to do, what existing material helps,
+and the specific gap a new conversation would fill. Keep these notes in the
+workspace, outside the lesson JSON. When an existing lesson covers the task
+but recall is weak, suggest revisiting it. If the learner wants fresh material,
+vary the other person's response, setting or role so they have to adapt.
+
+For a new island, sketch a small set of related situations. Start with a
+useful exchange, then vary it or connect it to another situation. For example,
+invite a neighbour for a drink, agree on another time when they are busy,
+then meet at the café and order. Reuse useful phrases across scenes using
+`coreVocabulary`, `studiedVocabulary` and `islandExtension.recombinationPool`.
+Use recorded `personalFacts` where relevant. Keep fictional practice distinct
+from claims about the learner.
+
+Let the daily time goal guide the mix of new work, repetition and recall.
+Never generate a fixed number of lessons per day or per situation merely to
+fill time. When the learner can respond without the script in a changed
+exchange, suggest a related situation or a stopping point. Treat lesson
+completion as practice evidence, not proof of speaking ability.
 
 At A0 and A1 keep interview questions on concrete anchors: where, who is there,
 one everyday action or one yes/no contrast. From A2 explore one scene in depth:

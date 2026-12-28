@@ -86,11 +86,11 @@ and `studiedVocabulary` (`form` entries with `lessonCount`), `carryForward`, `te
 `--island ID` is passed) when available. Follow the scene guide in
 [preparing the draft](references/authoring.md#choose-the-scene) to choose between a fresh scene (when
 prior lessons are `confidentlyClosed`) and weak or overdue (`recallDueAt`,
-`relearning`, `remedialListen`, `lowRetentionListen`) material. When running a
-learner's first interview (no prior lessons yet), plan a `5`-lesson
-opening sequence when building an initial pack unless the learner asks for a single lesson. When extending
-an island, propose one concrete uncovered scene tied to `personalFacts` instead
-of asking vague meta questions. At `A0–A1`, keep interview questions focused on
+`relearning`, `remedialListen`, `lowRetentionListen`) material. Start from the conversation the learner wants to handle. Keep one island
+in focus and let a session cover related situations within it. Use the
+[island planning guide](references/authoring.md#choose-the-scene) before
+choosing how many lessons to write. Honour an explicit single lesson or batch
+request. At `A0–A1`, keep interview questions focused on
 concrete personal anchors (setting, interlocutor, immediate actions or one
 yes/no preference). At `A2–C2`, explore that scene in depth. Whenever
 the learner shares a real-life moment, snag, or exact phrase they got stuck
@@ -123,6 +123,9 @@ with stable practice IDs:
 - Cast the person the learner names as the partner (`guidance --partner`). Give
   the two speakers distinct names and distinct `voices.primary` (learner) and
   `voices.secondary` (partner).
+- Never include numbers, sequence labels or level codes in lesson titles.
+  Apply this to `title`, `titleBase` and `titleTarget`. Name the exchange
+  itself. Keep order in the workspace or manifest and preserve stable IDs.
 - Choose the primary `title` from `titleBase` and `titleTarget` to match
   `lessonTitleLanguage` (`"auto" | "base" | "target"`).
 - List the taught items in `newVocabulary` so `validate` can check the budget.
