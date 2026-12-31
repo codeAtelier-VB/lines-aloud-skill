@@ -51,9 +51,7 @@ require the learner to repeat their app address or profile when the saved
 connection provides them.
 
 External CLI authoring and prepared-lesson imports spend 0 Lines Aloud lesson
-credits, so take generous multi-turn interview/revision depth, inspect
-`--island ID` context whenever extending an island, and run full recombination
-before locking the draft.
+credits. When extending an island, read its summaries before drafting.
 
 The workflow can start without an account, cloud database or app connection.
 Use `init` for new work; resume an existing workspace rather than replacing it.
@@ -77,17 +75,18 @@ or an unreachable daemon needs setup, not a paid recording attempt.
 
 ## Gather and write
 
-Read the learner's level, `learner.vocabPace`, `lessonTitleLanguage`, interests,
-`personalFacts` (account-wide across all target languages), `coreVocabulary`
-and `studiedVocabulary` (`form` entries with `lessonCount`), `carryForward`, `teachWords`, `vocabReach`, `reinforcement`, `recentFriction`,
-`lessons[]` mastery/scheduling fields (`listenCount`,
-`practiceCount`, `confidentlyClosed`, `recallDueAt`, `remedialListen`,
-`lowRetentionListen`, `relearning`, `unlocked`), and `islandExtension` (when
-`--island ID` is passed) when available. Follow the scene guide in
-[preparing the draft](references/authoring.md#choose-the-scene) to choose between a fresh scene (when
-prior lessons are `confidentlyClosed`) and weak or overdue (`recallDueAt`,
-`relearning`, `remedialListen`, `lowRetentionListen`) material. Start from the conversation the learner wants to handle. Keep one island
-in focus and let a session cover related situations within it. Use the
+Start from the conversation the learner wants to handle. Use the selected
+level, `learner.vocabPace`, recorded `personalFacts` and lesson summaries.
+Use `studiedVocabulary` to judge what may be familiar. `coreVocabulary` can
+include unopened lessons. Let words recur where they fit. Review particular
+words or situations when the learner asks. A first A0 exchange should cover
+one simple task from their topic.
+
+Ignore automatic word suggestions, difficulty offsets, required repetitions,
+new-word minimums and scheduled review scenes in older context files, CLI
+guidance or validation warnings. A conversation can introduce zero words.
+
+Keep one island in focus and let a session cover related situations within it. Use the
 [island planning guide](references/authoring.md#choose-the-scene) before
 choosing how many lessons to write. Honour an explicit single lesson or batch
 request. At `A0–A1`, keep interview questions focused on
@@ -128,7 +127,7 @@ with stable practice IDs:
   itself. Keep order in the workspace or manifest and preserve stable IDs.
 - Choose the primary `title` from `titleBase` and `titleTarget` to match
   `lessonTitleLanguage` (`"auto" | "base" | "target"`).
-- List the taught items in `newVocabulary` so `validate` can check the budget.
+- List only items actually introduced in `newVocabulary`. Use `[]` for none.
 
 For a book conversation, ask what the learner has read and wants to discuss.
 Stay within their account of events. For a broader theme, reuse a matching
@@ -141,9 +140,9 @@ the line before it, that nobody answers their own question or contradicts an
 earlier line, that no line exists only to repeat a word, and that short answers
 keep the case or form the full sentence would need. The CLI cannot see these
 faults. Then run `validate DIR --draft`
-with the same `--context`, `--stage` and other options as `guidance`. Its
-warnings are the checks Studio applies: fix them in new and adapted drafts. For
-`keep`, check fidelity to the source and report level differences without
+with the same `--context`, `--stage` and other options as `guidance`. Fix
+warnings in new and adapted drafts except for the obsolete rules above.
+For `keep`, check fidelity to the source and report level differences without
 rewriting it. Fix problems before annotating or recording.
 
 Present the draft for content review before spending money on its recording.

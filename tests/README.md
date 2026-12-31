@@ -18,3 +18,5 @@ limits, leaving other teaching choices to the author.
 | Korean A1, mid, guidance in space-separated words | Check the supplied limit in words and allow a recent event. |
 | A0 without a stage, only unopened lessons | Use first. With evidence of practice, pass `--stage early`. |
 | A1 without a stage | Use early grammar and short, breathable lines. |
+| B1, old snapshot with marked words and an overdue lesson | Keep the invitation natural even if no words from the list fit and nothing new is needed. |
+| Same snapshot, learner asks to review turning down an invitation | Practise declining and suggesting another day. |

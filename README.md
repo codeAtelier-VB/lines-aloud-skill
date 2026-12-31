@@ -111,7 +111,7 @@ connection code, then approve. On a remote or headless machine use
   title display preference (`lessonTitleLanguage`: `auto | base | target`), up
   to `150` recorded personal facts (shared account-wide across all target
   languages), `coreVocabulary` and `studiedVocabulary` (`form` entries with
-  `lessonCount`), recent trouble spots, islands (plus detailed per-island history and vocabulary
+  `lessonCount`), islands (plus lesson summaries and practice stages
   via `context --island ID`), lesson practice and review status, and profile
   voice and grammar defaults.
 - `lessons:import` for adding complete private lessons (`0` app lesson credits).
@@ -142,7 +142,8 @@ through recording and delivery.
 The agent uses the selected language’s `languageGuidance`, `beginnerStage`
 and effective `learner.vocabPace` when available. A first beginner lesson
 practises one useful exchange from the learner’s topic. Later lessons build
-on familiar words. Dialogues keep the same speaker across a connected answer.
+on familiar words where they fit. Ask for review if you want to practise a
+particular word or situation. Dialogues keep the same speaker across a connected answer.
 You can also request a monologue or preserve a supplied transcript.
 
 The writing rules come from `lines-aloud-lesson guidance`, which prints the ones
