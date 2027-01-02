@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create a Lines Aloud story"
+  short_description: "Write a short story at the learner's level, have it narrated and add it to their reader"
+  default_prompt: "Use $create-story to make a short story for me in Lines Aloud."

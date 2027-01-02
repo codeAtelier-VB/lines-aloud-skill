@@ -8,6 +8,15 @@ Use [prepare-book](skills/prepare-book/SKILL.md) with a desktop agent to import 
 npx skills add codeAtelier-VB/lines-aloud-skill@prepare-book
 ```
 
+## Stories
+
+Use [create-story](skills/create-story/SKILL.md) to get a short narrated story at your level, invented or about something that happened to you. Your agent writes it with your own subscription, and your ElevenLabs account provides the voice. It uses the same `books:prepare` permission as books and shares the word help rules of prepare-book, so install both.
+
+```sh
+npx skills add codeAtelier-VB/lines-aloud-skill@create-story
+npx skills add codeAtelier-VB/lines-aloud-skill@prepare-book
+```
+
 ## Spoken lessons
 
 Create language lessons with your own local agent and import complete private
