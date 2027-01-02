@@ -18,6 +18,15 @@ Skip lesson speech setup, Docker, the aligner and the lesson-only connection
 for a reading-only installation. Follow [prepare-book](skills/prepare-book/SKILL.md)
 for the explicit book permission. Never replace a working connection silently.
 
+## Story setup
+
+For story requests install `skills/create-story` and `skills/prepare-book`,
+using the same user skill directories as `generate-lesson`. Stories share the
+word help rules in prepare-book. Use the standalone CLI download below and check
+`lines-aloud-lesson story help`. Skip ffmpeg, Docker, the aligner and the
+lesson-only connection. Then follow [create-story](skills/create-story/SKILL.md),
+which covers the `books:prepare` permission and the ElevenLabs key.
+
 ## 1. Install the `generate-lesson` skill
 
 Check whether a working `generate-lesson` skill is already installed for the
